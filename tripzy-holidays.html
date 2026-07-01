@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TRIPZY HOLIDAYS — Your Journey, Our Passion</title>
+<meta name="description" content="TRIPZY HOLIDAYS — premium tours, bus rentals, devotional trips, jeep safaris and family holidays across South India." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0D0D0D;
+    --black-soft:#161311;
+    --black-card:#1C1815;
+    --gold:#D4AF37;
+    --gold-light:#E8CD7A;
+    --gold-dim:#8A7326;
+    --orange:#FF8C00;
+    --white:#FFFFFF;
+    --ivory:#F4EFE2;
+    --ivory-dim:#B9B2A0;
+    --line:#332C22;
+    --font-display:'Cormorant Garamond', serif;
+    --font-body:'Manrope', sans-serif;
+    --container:1240px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--ivory);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:block;}
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;color:var(--white);letter-spacing:.01em;}
+  .section{padding:110px 0;position:relative;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(32px,4.2vw,50px);line-height:1.08;}
+  .section-head p{color:var(--ivory-dim);font-size:16px;margin-top:16px;max-width:520px;}
+  .accent{color:var(--gold);font-style:italic;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 30px;border-radius:2px;font-size:13px;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;transition:all .3s ease;white-space:nowrap;
+  }
+  .btn-gold{background:var(--gold);color:var(--black);}
+  .btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+  .btn-outline{border:1px solid var(--gold-dim);color:var(--ivory);}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+  .btn-whatsapp{background:#25D366;color:#06210F;}
+  .btn-whatsapp:hover{background:#38e878;transform:translateY(-2px);}
+  .btn-sm{padding:11px 20px;font-size:11px;}
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:26px 0;transition:all .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    padding:16px 0;background:rgba(13,13,13,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:var(--font-display);font-size:26px;color:var(--white);letter-spacing:.04em;display:flex;align-items:baseline;gap:8px;}
+  .logo b{color:var(--gold);font-weight:600;}
+  .logo span{font-family:var(--font-body);font-size:9px;letter-spacing:.25em;color:var(--ivory-dim);display:block;text-transform:uppercase;margin-top:2px;}
+  nav.links{display:flex;gap:36px;align-items:center;}
+  nav.links a{font-size:13px;letter-spacing:.04em;color:var(--ivory-dim);transition:color .25s;position:relative;}
+  nav.links a:hover{color:var(--gold-light);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .burger{display:none;flex-direction:column;gap:5px;padding:6px;}
+  .burger span{width:22px;height:1.5px;background:var(--gold);}
+  .mobile-menu{
+    display:none;position:fixed;inset:0;background:var(--black);z-index:999;
+    flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{font-family:var(--font-display);font-size:26px;color:var(--white);}
+  .mobile-close{position:absolute;top:26px;right:32px;font-size:28px;color:var(--gold);}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(212,175,55,.16), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 90%, rgba(255,140,0,.10), transparent 60%),
+      var(--black);
+    padding-top:120px;overflow:hidden;
+  }
+  .hero-route{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none;}
+  .hero-route path{fill:none;stroke:var(--gold);stroke-width:1;opacity:.55;stroke-dasharray:8 2000;stroke-dashoffset:2000;animation:draw 3.5s ease forwards .3s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .hero-route circle{opacity:0;animation:fadeInDot .6s ease forwards;}
+  @keyframes fadeInDot{to{opacity:1;}}
+  .hero-content{position:relative;z-index:2;text-align:center;max-width:900px;margin:0 auto;padding:0 24px;}
+  .hero-content .eyebrow{justify-content:center;}
+  .hero-content .eyebrow::before,.hero-content .eyebrow::after{content:"";width:26px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(46px,7.4vw,92px);line-height:1.02;color:var(--white);
+    opacity:0;transform:translateY(24px);animation:riseIn .9s ease forwards .4s;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p.lead{
+    font-size:18px;color:var(--ivory-dim);max-width:560px;margin:26px auto 0;
+    opacity:0;transform:translateY(20px);animation:riseIn .9s ease forwards .65s;
+  }
+  .hero-cta{
+    margin-top:44px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+    opacity:0;transform:translateY(20px);animation:riseIn .9s ease forwards .9s;
+  }
+  @keyframes riseIn{to{opacity:1;transform:translateY(0);}}
+  .scroll-cue{
+    position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ivory-dim);
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+  /* ===== STATS TICKER ===== */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--black-soft);}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:44px 32px;gap:20px;}
+  .stat{text-align:center;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:var(--font-display);font-size:clamp(30px,4vw,44px);color:var(--gold);}
+  .stat .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-dim);margin-top:6px;}
+
+  /* ===== DESTINATIONS ===== */
+  .dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .dest-card{
+    position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5;
+    border:1px solid var(--line);cursor:default;
+  }
+  .dest-card .bg{position:absolute;inset:0;transition:transform .7s ease;}
+  .dest-card:hover .bg{transform:scale(1.08);}
+  .dest-card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,0) 30%,rgba(13,13,13,.92) 100%);}
+  .dest-card .content{position:absolute;left:0;right:0;bottom:0;padding:26px;}
+  .dest-card .icon{width:34px;height:34px;color:var(--gold);margin-bottom:12px;}
+  .dest-card h3{font-size:24px;color:var(--white);}
+  .dest-card p{font-size:13px;color:var(--ivory-dim);margin-top:6px;}
+  .d1{background:linear-gradient(135deg,#0e2b26,#1a4b3d,#0d1f1a);}
+  .d2{background:linear-gradient(135deg,#1a2a4d,#2b4d7a,#0d1526);}
+  .d3{background:linear-gradient(135deg,#3a2a10,#5c4419,#1f1608);}
+  .d4{background:linear-gradient(135deg,#4a1f14,#7a3a1e,#241009);}
+  .d5{background:linear-gradient(135deg,#1f1f16,#3d3520,#0f0f0a);}
+  .d6{background:linear-gradient(135deg,#2a1633,#4d2657,#150c1a);}
+
+  /* ===== SERVICES ===== */
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .service{background:var(--black);padding:34px 28px;transition:background .3s;}
+  .service:hover{background:var(--black-card);}
+  .service .icon{width:30px;height:30px;color:var(--gold);margin-bottom:18px;}
+  .service h4{font-family:var(--font-body);font-weight:700;color:var(--white);font-size:15px;letter-spacing:.01em;}
+  .service p{font-size:13px;color:var(--ivory-dim);margin-top:8px;line-height:1.55;}
+
+  /* ===== PACKAGES ===== */
+  .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .pkg{border:1px solid var(--line);border-radius:4px;padding:38px 32px;background:var(--black-soft);position:relative;transition:border-color .3s, transform .3s;}
+  .pkg:hover{transform:translateY(-6px);border-color:var(--gold-dim);}
+  .pkg.featured{border-color:var(--gold);background:var(--black-card);}
+  .pkg-badge{position:absolute;top:-13px;left:32px;background:var(--gold);color:var(--black);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:2px;}
+  .pkg .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+  .pkg h3{font-size:28px;margin-top:10px;color:var(--white);}
+  .pkg .price{font-family:var(--font-display);font-size:40px;color:var(--gold-light);margin-top:16px;}
+  .pkg .price span{font-family:var(--font-body);font-size:13px;color:var(--ivory-dim);font-weight:500;}
+  .pkg ul{margin-top:22px;display:flex;flex-direction:column;gap:11px;}
+  .pkg li{font-size:14px;color:var(--ivory-dim);display:flex;gap:10px;align-items:flex-start;}
+  .pkg li svg{width:15px;height:15px;color:var(--gold);flex-shrink:0;margin-top:3px;}
+  .pkg .btn{width:100%;margin-top:28px;}
+
+  /* ===== BOOKING ===== */
+  .booking{background:var(--black-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .booking-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:flex-start;}
+  .booking-form{background:var(--black-card);border:1px solid var(--line);border-radius:4px;padding:36px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .field{display:flex;flex-direction:column;gap:8px;}
+  .field label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory-dim);}
+  .field select,.field input{
+    background:var(--black);border:1px solid var(--line);color:var(--ivory);
+    padding:13px 14px;font-size:14px;border-radius:2px;font-family:inherit;
+  }
+  .field select:focus,.field input:focus{outline:none;border-color:var(--gold);}
+  .addons{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+  .addon-chip{border:1px solid var(--line);padding:9px 14px;border-radius:20px;font-size:12px;color:var(--ivory-dim);transition:all .2s;}
+  .addon-chip.active{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.08);}
+  .booking-summary{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;}
+  .booking-summary .amt{font-family:var(--font-display);font-size:30px;color:var(--gold-light);}
+  .booking-note{font-size:12px;color:var(--ivory-dim);margin-top:14px;line-height:1.6;}
+  .booking-side .step{display:flex;gap:18px;margin-bottom:30px;}
+  .step-num{font-family:var(--font-display);font-size:22px;color:var(--gold);border:1px solid var(--gold-dim);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step h4{font-size:16px;color:var(--white);font-weight:700;}
+  .step p{font-size:13px;color:var(--ivory-dim);margin-top:4px;}
+
+  /* ===== GALLERY ===== */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:8px;}
+  .gtile{position:relative;border-radius:3px;overflow:hidden;}
+  .gtile span{position:absolute;bottom:10px;left:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory);font-weight:700;z-index:2;}
+  .gtile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75));}
+  .g1{grid-column:span 2;grid-row:span 2;background:linear-gradient(135deg,#123328,#1e5c48);}
+  .g2{background:linear-gradient(135deg,#1a2a4d,#2b4d7a);}
+  .g3{background:linear-gradient(135deg,#3a2a10,#5c4419);}
+  .g4{background:linear-gradient(135deg,#2a1633,#4d2657);grid-row:span 2;}
+  .g5{background:linear-gradient(135deg,#4a1f14,#7a3a1e);}
+  .g6{background:linear-gradient(135deg,#1f1f16,#3d3520);}
+  .g7{grid-column:span 2;background:linear-gradient(135deg,#0d2626,#1a4d4d);}
+
+  /* ===== TESTIMONIALS ===== */
+  .testi-wrap{position:relative;max-width:760px;margin:0 auto;text-align:center;}
+  .testi{display:none;}
+  .testi.active{display:block;animation:riseIn .6s ease;}
+  .testi .stars{color:var(--gold);font-size:18px;letter-spacing:4px;margin-bottom:20px;}
+  .testi p{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);color:var(--white);line-height:1.4;font-style:italic;}
+  .testi .who{margin-top:24px;font-size:13px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;}
+  .testi-dots{display:flex;gap:10px;justify-content:center;margin-top:36px;}
+  .tdot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s;}
+  .tdot.active{background:var(--gold);}
+
+  /* ===== FAQ ===== */
+  .faq-item{border-bottom:1px solid var(--line);padding:22px 0;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+  .faq-q h4{font-family:var(--font-body);font-size:16px;font-weight:700;color:var(--white);}
+  .faq-q .plus{font-size:22px;color:var(--gold);transition:transform .3s;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-item.open .faq-a{max-height:200px;}
+  .faq-a p{padding-top:14px;font-size:14px;color:var(--ivory-dim);max-width:640px;}
+
+  /* ===== CONTACT ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;}
+  .map-box{border:1px solid var(--line);border-radius:4px;height:100%;min-height:360px;background:
+      radial-gradient(circle at 50% 45%, rgba(212,175,55,.14), transparent 55%), var(--black-soft);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .map-box svg{width:44px;height:44px;color:var(--gold);}
+  .map-box .grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.4;}
+  .map-caption{position:absolute;bottom:20px;left:20px;font-size:12px;color:var(--ivory-dim);}
+  .contact-form .field{margin-bottom:16px;}
+  .contact-form textarea{background:var(--black);border:1px solid var(--line);color:var(--ivory);padding:13px 14px;font-size:14px;border-radius:2px;font-family:inherit;resize:vertical;min-height:110px;}
+  .contact-form textarea:focus{outline:none;border-color:var(--gold);}
+  .social-row{display:flex;gap:14px;margin-top:22px;}
+  .social-row a{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .25s;}
+  .social-row a:hover{border-color:var(--gold);color:var(--gold);}
+  .social-row svg{width:16px;height:16px;}
+
+  /* ===== FOOTER ===== */
+  footer{border-top:1px solid var(--line);padding:70px 0 26px;background:var(--black-soft);}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px;border-bottom:1px solid var(--line);}
+  .footer-grid h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+  .footer-grid li{margin-bottom:11px;font-size:14px;color:var(--ivory-dim);}
+  .footer-grid li a:hover{color:var(--gold-light);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;flex-wrap:wrap;gap:14px;}
+  .foot-bottom p{font-size:12px;color:var(--ivory-dim);}
+  .lang-toggle{display:flex;gap:6px;}
+  .lang-toggle button{font-size:11px;padding:6px 10px;border:1px solid var(--line);border-radius:2px;color:var(--ivory-dim);}
+  .lang-toggle button.active{border-color:var(--gold);color:var(--gold);}
+
+  /* ===== FLOATING WHATSAPP ===== */
+  .float-wa{
+    position:fixed;bottom:26px;right:26px;z-index:900;background:#25D366;color:#06210F;
+    width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.4);animation:floatPulse 2.4s ease-in-out infinite;
+  }
+  .float-wa svg{width:26px;height:26px;}
+  @keyframes floatPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+
+  /* ===== REVEAL ===== */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:1024px){
+    .dest-grid{grid-template-columns:repeat(2,1fr);}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .pkg-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto;}
+    .booking-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .gallery{grid-template-columns:repeat(2,1fr);}
+    .stats .wrap{grid-template-columns:repeat(2,1fr);}
+  }
+  @media(max-width:760px){
+    nav.links,.nav-cta .btn-outline{display:none;}
+    .burger{display:flex;}
+    .section{padding:74px 0;}
+    .wrap{padding:0 22px;}
+    .dest-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:30px;}
+    .hero-cta{flex-direction:column;width:100%;}
+    .hero-cta .btn{width:100%;}
+    .stat{border-right:none;border-bottom:1px solid var(--line);padding-bottom:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <div class="logo">TRIPZY<b>&nbsp;HOLIDAYS</b>
+      <span style="margin-left:2px;"></span>
+    </div>
+    <nav class="links">
+      <a href="#destinations">Destinations</a>
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#booking">Book</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#booking" class="btn btn-outline btn-sm">Get Quote</a>
+      <a href="#booking" class="btn btn-gold btn-sm">Book Now</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+  <a href="#destinations">Destinations</a>
+  <a href="#services">Services</a>
+  <a href="#packages">Packages</a>
+  <a href="#booking">Book</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-route" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <path d="M60,650 C260,520 320,700 480,560 C620,440 640,300 800,260 C920,230 980,140 1140,110" />
+    <circle cx="60" cy="650" r="4" fill="#D4AF37" style="animation-delay:.4s"/>
+    <circle cx="480" cy="560" r="4" fill="#D4AF37" style="animation-delay:1.4s"/>
+    <circle cx="800" cy="260" r="4" fill="#D4AF37" style="animation-delay:2.4s"/>
+    <circle cx="1140" cy="110" r="4" fill="#D4AF37" style="animation-delay:3.2s"/>
+  </svg>
+  <div class="hero-content">
+    <div class="eyebrow">Kerala &nbsp;·&nbsp; Goa &nbsp;·&nbsp; Hill Stations &nbsp;·&nbsp; Temple Trails</div>
+    <h1>Your Journey,<br><em>Our Passion.</em></h1>
+    <p class="lead">Luxury coaches, handpicked stays and seamless planning for family holidays, devotional tours, college trips and corporate getaways across South India.</p>
+    <div class="hero-cta">
+      <a href="#booking" class="btn btn-gold">Book Now</a>
+      <a href="#packages" class="btn btn-outline">Get a Quote</a>
+      <a href="https://wa.me/910000000000" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.08L2 22l5.08-1.32A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.29 1.18-1.79 1.25-.46.06-1.03.09-1.66-.1-.38-.12-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.08-1.44-1.08-2.75s.68-1.95.93-2.22c.24-.26.53-.33.7-.33h.5c.16 0 .38-.02.58.45.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.14.29-.27.44-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.7 1.16 1.5 1.88 1.03.93 1.9 1.22 2.17 1.36.27.13.42.11.58-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.27.13.44.2.5.31.07.11.07.62-.15 1.24z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="num" data-count="18500">0</div><div class="label">Travellers Guided</div></div>
+    <div class="stat"><div class="num" data-count="640">0</div><div class="label">Trips Completed</div></div>
+    <div class="stat"><div class="num" data-count="45">0</div><div class="label">Luxury Coaches</div></div>
+    <div class="stat"><div class="num" data-count="12">0</div><div class="label">Years on the Road</div></div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="section" id="destinations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:flex-start;">Where the route leads</div>
+      <h2>Destinations we know <span class="accent">by heart.</span></h2>
+      <p>From still backwaters to temple gopurams and misty hill roads — every route is one our drivers have travelled a hundred times over.</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card reveal">
+        <div class="bg d1"></div><div class="shade"></div>
+        <div class="content">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M4 13l1-6h14l1 6M8 7V4h8v3"/></svg>
+          <h3>Kerala Backwaters</h3><p>Houseboats, coconut groves &amp; still water sunsets</p>
+        </div>
+      </div>
+      <div class="dest-card reveal">
+        <div class="bg d2"></div><div class="shade"></div>
+        <div class="content">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 20c4-6 8-9 10-9s6 3 10 9M6 14c1.5-2 3-3 4-3M12 4v6"/></svg>
+          <h3>Goa Beaches</h3><p>Sunset shacks, water sports &amp; coastal drives</p>
+        </div>
+      </div>
+      <div class="dest-card reveal">
+        <div class="bg d3"></div><div class="shade"></div>
+        <div class="content">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 20l5-9 4 5 3-6 6 10H3z"/></svg>
+          <h3>Hill Stations</h3><p>Munnar, Ooty &amp; Wayanad — mist, tea and pine air</p>
+        </div>
+      </div>
+      <div class="dest-card reveal">
+        <div class="bg d4"></div><div class="shade"></div>
+        <div class="content">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2l3 5h-2v3h4l3 6H4l3-6h4V7H9l3-5zM4 22h16"/></svg>
+          <h3>Temple Trails</h3><p>Devotional circuits with pooja &amp; darshan planning</p>
+        </div>
+      </div>
+      <div class="dest-card reveal">
+        <div class="bg d5"></div><div class="shade"></div>
+        <div class="content">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 18l4-10 3 6 2-4 3 8H4zM19 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+          <h3>Adventure &amp; Wildlife</h3><p>Jeep safaris, trekking trails &amp; forest stays</p>
+        </div>
+      </div>
+      <div class="dest-card reveal">
+        <div class="bg d6"></div><div class="shade"></div>
+        <div class="content">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg>
+          <h3>Heritage Towns</h3><p>Forts, palaces &amp; old-world walking trails</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services" style="background:var(--black-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:flex-start;">End to end</div>
+      <h2>Every service a trip <span class="accent">actually needs.</span></h2>
+      <p>One booking, one point of contact — from the first pickup to the last drop.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20V8l8-5 8 5v12M9 20v-6h6v6M4 12h16"/></svg><h4>College Industrial Visits</h4><p>Curated academic tours with faculty coordination</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21h18M6 21V9l6-4 6 4v12M10 21v-5h4v5"/></svg><h4>Corporate Trips</h4><p>Offsites, incentive travel &amp; team outings</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.35-9.3-8.1C1 9.5 2.6 6 6 6c2 0 3.3 1.1 4 2.2C10.7 7.1 12 6 14 6c3.4 0 5 3.5 3.3 6.9C19 16.65 12 21 12 21z"/></svg><h4>Family Tours</h4><p>Comfort-first itineraries for every generation</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 21c0-3.3 2.7-6 6-6s6 2.7 6 6M11 21c0-3.3 2.7-6 6-6s5 2.3 5 6"/></svg><h4>Friends Trips</h4><p>Flexible, budget-friendly group planning</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l3 5h-2v3h4l3 6H4l3-6h4V7H9l3-5zM4 22h16"/></svg><h4>Devotional Tours</h4><p>Temple circuits, pooja bookings &amp; darshan slots</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v3M16 3v3M3 9h18M5 6h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z"/></svg><h4>Group Tours</h4><p>Curated circuits for solo travellers who join in</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 17h1l1-5h14l1 5h1M5 12l1.5-4h11L19 12M5 17v2M19 17v2M8 9V6h8v3"/></svg><h4>Bus Rental</h4><p>AC &amp; luxury coaches, 12 to 50 seater fleet</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 21V10l8-6 8 6v11M9 21v-6h6v6M9 14h6"/></svg><h4>Hotel Booking</h4><p>Vetted stays across every price range</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 18l4-10 3 6 2-4 3 8H4zM19 6a2 2 0 100-4 2 2 0 000 4z"/></svg><h4>Jeep Safari</h4><p>Guided off-road trails through forest reserves</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M4 13l1-6h14l1 6"/></svg><h4>Boating</h4><p>Houseboats, shikaras &amp; backwater cruises</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 3v18M5 3l11 4-11 4M14 21c2-3 5-3 5-7"/></svg><h4>Food Arrangements</h4><p>Local cuisine, buffets &amp; dietary planning</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><h4>Tour Guides</h4><p>Local, multilingual guides at every stop</p></div>
+      <div class="service"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9a2 2 0 000 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 000-4V6a2 2 0 00-2-2H5a2 2 0 00-2 2v3z"/><path d="M9 4v16" stroke-dasharray="2 2"/></svg><h4>Entry Tickets</h4><p>Pre-booked passes so you skip the queue</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section" id="packages">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:flex-start;">Featured packages</div>
+      <h2>Three ways to <span class="accent">begin.</span></h2>
+      <p>Every package is a starting point — we tailor pickup points, stays and add-ons to your group.</p>
+    </div>
+    <div class="pkg-grid reveal">
+      <div class="pkg">
+        <span class="tag">3 Days · 2 Nights</span>
+        <h3>Backwater Escape</h3>
+        <div class="price">₹6,499<span> / person</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>AC coach pickup &amp; drop</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>1 night houseboat stay</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>All meals included</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Local guide &amp; entry tickets</li>
+        </ul>
+        <a href="#booking" class="btn btn-outline">Select Package</a>
+      </div>
+      <div class="pkg featured">
+        <span class="pkg-badge">Most booked</span>
+        <span class="tag">5 Days · 4 Nights</span>
+        <h3>Kerala Grand Circuit</h3>
+        <div class="price">₹14,999<span> / person</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Munnar, Thekkady &amp; Alleppey</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Luxury coach + houseboat</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Jeep safari included</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>4-star stays, all meals</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Dedicated tour manager</li>
+        </ul>
+        <a href="#booking" class="btn btn-gold">Select Package</a>
+      </div>
+      <div class="pkg">
+        <span class="tag">4 Days · 3 Nights</span>
+        <h3>Goa Coastal Trail</h3>
+        <div class="price">₹10,299<span> / person</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>North &amp; South Goa beaches</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Beachfront resort stay</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Water sports session</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Sunset cruise included</li>
+        </ul>
+        <a href="#booking" class="btn btn-outline">Select Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section booking" id="booking">
+  <div class="wrap">
+    <div class="booking-grid">
+      <div class="booking-side reveal">
+        <div class="eyebrow" style="justify-content:flex-start;">Plan your trip</div>
+        <h2 style="font-size:clamp(28px,3.4vw,40px);margin-bottom:34px;">Build your <span class="accent">itinerary</span> in minutes.</h2>
+        <div class="step"><div class="step-num">1</div><div><h4>Choose &amp; customise</h4><p>Pick a destination, package and travel date — add jeep safari, boating or a guide.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><h4>Confirm &amp; pay</h4><p>Secure your seats with a deposit or full payment online.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><h4>Get your invoice</h4><p>An itemised e-invoice lands in your inbox and WhatsApp the moment payment clears.</p></div></div>
+      </div>
+      <div class="booking-form reveal">
+        <div class="field-row">
+          <div class="field"><label>Destination</label>
+            <select id="fDest"><option>Kerala Backwaters</option><option>Goa Beaches</option><option>Munnar &amp; Ooty Hills</option><option>Temple Circuit</option><option>Wildlife &amp; Safari</option></select>
+          </div>
+          <div class="field"><label>Package</label>
+            <select id="fPkg"><option data-price="6499">Backwater Escape — ₹6,499</option><option data-price="14999">Kerala Grand Circuit — ₹14,999</option><option data-price="10299">Goa Coastal Trail — ₹10,299</option></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Travel Date</label><input type="date" id="fDate"></div>
+          <div class="field"><label>Passengers</label><input type="number" id="fPax" min="1" value="4"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Bus Type</label>
+            <select id="fBus"><option data-add="0">Non-AC Seater</option><option data-add="800">AC Coach</option><option data-add="2200">Luxury Volvo</option></select>
+          </div>
+          <div class="field"><label>Pickup City</label><input type="text" id="fCity" placeholder="e.g. Chennai"></div>
+        </div>
+        <div class="field">
+          <label>Optional Add-ons</label>
+          <div class="addons">
+            <span class="addon-chip" data-add="900">Jeep Safari</span>
+            <span class="addon-chip" data-add="500">Boating</span>
+            <span class="addon-chip" data-add="600">Tour Guide</span>
+            <span class="addon-chip" data-add="450">Food Package</span>
+            <span class="addon-chip" data-add="300">Entry Tickets</span>
+          </div>
+        </div>
+        <div class="booking-summary">
+          <div><div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory-dim);">Estimated total</div>
+          <div class="amt" id="totalAmt">₹0</div></div>
+          <a href="https://wa.me/910000000000" target="_blank" rel="noopener" class="btn btn-gold">Book Now</a>
+        </div>
+        <p class="booking-note">This is an interactive preview — live seat availability, payments and instant e-invoicing connect through the booking engine on the full build. Tap Book Now to confirm over WhatsApp today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:flex-start;">The golden route</div>
+      <h2>Moments from the <span class="accent">road.</span></h2>
+    </div>
+    <div class="gallery reveal">
+      <div class="gtile g1"><span>Alleppey Backwaters</span></div>
+      <div class="gtile g2"><span>Baga Beach, Goa</span></div>
+      <div class="gtile g3"><span>Munnar Tea Hills</span></div>
+      <div class="gtile g4"><span>Meenakshi Temple</span></div>
+      <div class="gtile g5"><span>Wayanad Safari</span></div>
+      <div class="gtile g6"><span>Ooty Lake</span></div>
+      <div class="gtile g7"><span>Fleet on the highway</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--black-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center;">In their words</div>
+    <div class="testi-wrap reveal">
+      <div class="testi active">
+        <div class="stars">★★★★★</div>
+        <p>"Forty of us travelled for a college industrial visit — the coordination on bus timing, entry passes and food was flawless from start to finish."</p>
+        <div class="who">Dr. Meera Nair — Coordinator, Engineering College, Coimbatore</div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>"Our family's Kerala Grand Circuit felt handled by people who'd done it a hundred times. The houseboat sunset alone was worth the trip."</p>
+        <div class="who">Arvind &amp; Priya Menon — Chennai</div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>"Booked a devotional tour for 22 seniors from our temple committee. Punctual pickups, comfortable coach, and someone always one call away."</p>
+        <div class="who">R. Subramaniam — Temple Trust Committee</div>
+      </div>
+      <div class="testi-dots">
+        <span class="tdot active"></span><span class="tdot"></span><span class="tdot"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ + CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Get in touch</div>
+        <h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:24px;">Questions before <span class="accent">you book?</span></h2>
+        <div class="faq-item open">
+          <div class="faq-q"><h4>How far ahead should I book a group trip?</h4><span class="plus">+</span></div>
+          <div class="faq-a"><p>For groups above 20 travellers, 3–4 weeks ahead secures your preferred coach and stays, especially in peak season.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><h4>Can I customise a package?</h4><span class="plus">+</span></div>
+          <div class="faq-a"><p>Every package on this site is a starting template — pickup points, stay category and add-ons can be adjusted for your group.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><h4>Do you provide invoices for institutions?</h4><span class="plus">+</span></div>
+          <div class="faq-a"><p>Yes — itemised invoices with GST details are issued for colleges, companies and trusts on request.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><h4>What payment methods are accepted?</h4><span class="plus">+</span></div>
+          <div class="faq-a"><p>Online payment, bank transfer, and partial-deposit bookings are all supported.</p></div>
+        </div>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9h3V6h-3a3 3 0 00-3 3v2H8v3h3v7h3v-7h3l1-3h-4V9a1 1 0 011-1z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M10 9l5 3-5 3V9z"/></svg></a>
+          <a href="https://wa.me/910000000000" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 01-8.5 8.5 8.3 8.3 0 01-4.3-1.2L3 20l1.3-5A8.4 8.4 0 019.5 3 8.4 8.4 0 0121 11.5z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="map-box reveal" style="margin-bottom:24px;">
+          <div class="grid-lines"></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s7-6.6 7-12a7 7 0 10-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span class="map-caption">Chennai Head Office · connects live via Google Maps</span>
+        </div>
+        <div class="contact-form reveal">
+          <div class="field-row">
+            <div class="field"><label>Name</label><input type="text" placeholder="Your name"></div>
+            <div class="field"><label>Phone</label><input type="text" placeholder="+91"></div>
+          </div>
+          <div class="field"><label>Interested In</label><input type="text" placeholder="e.g. Kerala Grand Circuit for 30 people"></div>
+          <div class="field"><label>Message</label><textarea placeholder="Tell us your travel dates and group size"></textarea></div>
+          <button type="button" class="btn btn-gold" style="width:100%;">Send Enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:16px;">TRIPZY<b>&nbsp;HOLIDAYS</b></div>
+        <p style="font-size:14px;color:var(--ivory-dim);max-width:280px;">Premium travel planning across South India — coaches, stays, safaris and devotional circuits, handled end to end.</p>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul><li><a href="#destinations">Destinations</a></li><li><a href="#packages">Packages</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul><li><a href="#services">Bus Rental</a></li><li><a href="#services">Jeep Safari</a></li><li><a href="#services">Devotional Tours</a></li><li><a href="#services">Corporate Trips</a></li></ul>
+      </div>
+      <div>
+        <h5>Language</h5>
+        <div class="lang-toggle">
+          <button class="active">EN</button><button>தமிழ்</button><button>മല</button><button>ಕನ್ನಡ</button>
+        </div>
+        <p style="font-size:12px;color:var(--ivory-dim);margin-top:16px;">+91 00000 00000<br>hello@tripzyholidays.com</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 TRIPZY HOLIDAYS. All rights reserved.</p>
+      <p>Your Journey, Our Passion.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/910000000000" target="_blank" rel="noopener" class="float-wa" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.08L2 22l5.08-1.32A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.29 1.18-1.79 1.25-.46.06-1.03.09-1.66-.1-.38-.12-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.08-1.44-1.08-2.75s.68-1.95.93-2.22c.24-.26.53-.33.7-.33h.5c.16 0 .38-.02.58.45.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.14.29-.27.44-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.7 1.16 1.5 1.88 1.03.93 1.9 1.22 2.17 1.36.27.13.42.11.58-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.27.13.44.2.5.31.07.11.07.62-.15 1.24z"/></svg>
+</a>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  burger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // counters
+  const counters = document.querySelectorAll('.stat .num');
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.count, 10);
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target / 80));
+        const t = setInterval(() => {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(t); }
+          el.textContent = cur.toLocaleString('en-IN');
+        }, 18);
+        countIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => countIO.observe(c));
+
+  // testimonials rotate
+  const testis = document.querySelectorAll('.testi');
+  const dots = document.querySelectorAll('.tdot');
+  let ti = 0;
+  setInterval(() => {
+    testis[ti].classList.remove('active'); dots[ti].classList.remove('active');
+    ti = (ti + 1) % testis.length;
+    testis[ti].classList.add('active'); dots[ti].classList.add('active');
+  }, 5000);
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // addon chips
+  document.querySelectorAll('.addon-chip').forEach(chip => {
+    chip.addEventListener('click', () => { chip.classList.toggle('active'); updateTotal(); });
+  });
+
+  // booking total calculator
+  const fPkg = document.getElementById('fPkg');
+  const fPax = document.getElementById('fPax');
+  const fBus = document.getElementById('fBus');
+  const totalAmt = document.getElementById('totalAmt');
+  function updateTotal(){
+    const pkgPrice = parseInt(fPkg.selectedOptions[0].dataset.price, 10) || 0;
+    const pax = parseInt(fPax.value, 10) || 0;
+    const busAdd = parseInt(fBus.selectedOptions[0].dataset.add, 10) || 0;
+    let addonSum = 0;
+    document.querySelectorAll('.addon-chip.active').forEach(c => addonSum += parseInt(c.dataset.add, 10) || 0);
+    const total = (pkgPrice + busAdd) * pax + addonSum;
+    totalAmt.textContent = '₹' + total.toLocaleString('en-IN');
+  }
+  [fPkg, fPax, fBus].forEach(el => el.addEventListener('input', updateTotal));
+  updateTotal();
+
+  // default date = 14 days from now
+  const fDate = document.getElementById('fDate');
+  const d = new Date(); d.setDate(d.getDate() + 14);
+  fDate.value = d.toISOString().split('T')[0];
+</script>
+</body>
+</html>
